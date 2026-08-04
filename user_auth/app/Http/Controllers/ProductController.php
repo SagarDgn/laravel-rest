@@ -12,7 +12,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
+        return Product::all();
     }
 
     /**
@@ -39,9 +39,9 @@ class ProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Product $product)
+    public function show($id)
     {
-        //
+        return Product::find($id);
     }
 
     /**
@@ -55,16 +55,33 @@ class ProductController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Product $product)
+    public function update(Request $request, $id)
     {
-        //
+        $product=Product::find($id);
+        if(!$product){
+            return response()->json(['message'=> 'product not found'], 404);
+        }
+        $product->update([
+            'name'=>$request->name,
+            'price'=>$request->price,
+            'description'=> $request->description
+
+        ]);
+          return response()->json($product, 200);
+        
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Product $product)
+    public function destroy($id)
     {
-        //
+         $product=Product::find($id);
+        if(!$product){
+            return response()->json(['message'=> 'product not found'], 404);
+        }
+
+        $product->delete();
+        return response()-> json(['message'=> 'Productt deleted'], 201);
     }
 }
